@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Você decide o futuro da I.A</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Georgia, "Times New Roman", serif;
+
+            background:
+                radial-gradient(
+                    circle at 50% 30%,
+                    rgba(255, 65, 150, 0.12),
+                    transparent 35%
+                ),
+                linear-gradient(
+                    135deg,
+                    #08020a,
+                    #120510,
+                    #050207
+                );
+
+            color: #fff;
+
+            overflow: hidden;
+        }
+
+        /* Pequenas luzes decorativas */
+
+        body::before {
+            content: "";
+            position: fixed;
+
+            width: 350px;
+            height: 350px;
+
+            top: -150px;
+            left: -120px;
+
+            background: #ff2f92;
+            filter: blur(150px);
+            opacity: 0.15;
+
+            pointer-events: none;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+
+            width: 300px;
+            height: 300px;
+
+            right: -100px;
+            bottom: -120px;
+
+            background: #ff69b4;
+            filter: blur(140px);
+            opacity: 0.12;
+
+            pointer-events: none;
+        }
+
+        /* CARD PRINCIPAL */
+
+        .container {
+            width: min(1000px, 90%);
+
+            padding: 70px 80px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(35, 9, 28, 0.96),
+                    rgba(17, 6, 15, 0.96)
+                );
+
+            border: 1px solid rgba(255, 90, 170, 0.20);
+
+            border-radius: 22px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.65),
+                0 0 60px rgba(255, 45, 145, 0.08);
+
+            position: relative;
+
+            animation: aparecer 1s ease forwards;
+        }
+
+        /* Linha decorativa */
+
+        .container::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 12%;
+            right: 12%;
+
+            height: 2px;
+
+            background: linear-gradient(
+                90deg,
+                transparent,
+                #ff3f9e,
+                #ff9dcc,
+                #ff3f9e,
+                transparent
+            );
+
+            box-shadow: 0 0 15px #ff3f9e;
+        }
+
+        /* TÍTULO */
+
+        h1 {
+            font-size: clamp(38px, 5vw, 58px);
+
+            margin-bottom: 30px;
+
+            color: #ff5eaa;
+
+            letter-spacing: -1px;
+
+            text-shadow:
+                0 0 15px rgba(255, 70, 160, 0.35),
+                0 0 35px rgba(255, 70, 160, 0.12);
+
+            font-weight: bold;
+        }
+
+        /* TEXTO */
+
+        .descricao {
+            max-width: 850px;
+
+            margin: 0 auto 38px;
+
+            font-size: clamp(18px, 2vw, 24px);
+
+            line-height: 1.55;
+
+            color: #f6dfe9;
+        }
+
+        .destaque {
+            color: #ff76b8;
+            font-weight: bold;
+        }
+
+        /* PERGUNTA */
+
+        .pergunta {
+            font-size: 23px;
+
+            color: #fff;
+
+            margin-bottom: 24px;
+
+            font-weight: bold;
+        }
+
+        /* BOTÕES */
+
+        .botoes {
+            display: flex;
+
+            justify-content: center;
+
+            gap: 18px;
+
+            flex-wrap: wrap;
+        }
+
+        button {
+            min-width: 230px;
+
+            padding: 15px 25px;
+
+            border-radius: 10px;
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            font-family: Arial, sans-serif;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+            color: white;
+
+            cursor: pointer;
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease,
+                background 0.25s ease;
+        }
+
+        .assustador {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .maravilhoso {
+            background: linear-gradient(
+                135deg,
+                #ff2f91,
+                #ff68b1
+            );
+
+            box-shadow:
+                0 8px 25px rgba(255, 45, 145, 0.25);
+        }
+
+        button:hover {
+            transform: translateY(-4px);
+        }
+
+        .assustador:hover {
+            background: rgba(255, 70, 160, 0.12);
+
+            box-shadow:
+                0 8px 25px rgba(255, 70, 160, 0.12);
+        }
+
+        .maravilhoso:hover {
+            box-shadow:
+                0 12px 35px rgba(255, 45, 145, 0.40);
+        }
+
+        button:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* RESULTADO */
+
+        #resultado {
+            margin-top: 30px;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 18px;
+
+            color: #ff9dca;
+
+            min-height: 25px;
+
+            opacity: 0;
+
+            transform: translateY(10px);
+
+            transition: 0.4s;
+        }
+
+        #resultado.mostrar {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ANIMAÇÃO */
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* RESPONSIVO */
+
+        @media (max-width: 700px) {
+
+            body {
+                overflow-y: auto;
+                padding: 30px 0;
+            }
+
+            .container {
+                padding: 50px 25px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .descricao {
+                font-size: 18px;
+            }
+
+            .pergunta {
+                font-size: 20px;
+            }
+
+            .botoes {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            button {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="container">
+
+        <h1>Você decide o futuro da I.A</h1>
+
+        <p class="descricao">
+            Assim que saiu da escola você se depara com uma nova tecnologia:
+            um chat que consegue responder
+            <span class="destaque">todas as dúvidas</span>
+            que uma pessoa pode ter.
+            Ele também gera imagens e áudios
+            <span class="destaque">hiper-realistas.</span>
+        </p>
+
+        <p class="pergunta">
+            Qual é o seu primeiro pensamento?
+        </p>
+
+        <div class="botoes">
+
+            <button
+                class="assustador"
+                onclick="responder('assustador')">
+                Isso é assustador!
+            </button>
+
+            <button
+                class="maravilhoso"
+                onclick="responder('maravilhoso')">
+                Isso é maravilhoso!
+            </button>
+
+        </div>
+
+        <div id="resultado"></div>
+
+    </main>
+
+
+    <script>
+
+        function responder(opcao) {
+
+            const resultado = document.getElementById("resultado");
+
+            if (opcao === "assustador") {
+
+                resultado.innerHTML =
+                    "Talvez a tecnologia seja incrível, mas é importante usá-la com responsabilidade.";
+
+            } else {
+
+                resultado.innerHTML =
+                    "A tecnologia pode abrir possibilidades incríveis. O futuro está em suas mãos! ✨";
+
+            }
+
+            resultado.classList.add("mostrar");
+        }
+
+    </script>
+
+</body>
+</html>
